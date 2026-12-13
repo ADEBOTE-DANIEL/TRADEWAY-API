@@ -1,112 +1,89 @@
-# Tradeway API Style Guide
+# TradeWay API
 
-This document outlines the coding standards and contribution guidelines for the Tradeway API. All contributors are expected to adhere to these rules to maintain consistency, readability, and quality across the codebase.
+A Django-based REST API developed as part of an academic e-commerce software development project at Adeleke University.
 
-## Table of Contents
-- [Steps to run](#steps-to-run)
-- [Project Structure](#project-structure)
-- [Coding Standards](#coding-standards)
-- [Views](#views)
-- [Documentation](#documentation)
-- [Branching Strategy](#branching-strategy)
-- [Pull Requests](#pull-requests)
-- [Non-Compliance](#non-compliance)
+## Overview
 
-## Steps to run
-- Clone the repository
-    ```
-    git clone https://github.com/EmmanuelAyomide1/Tradeway_Api.git
-    ```
-- Enter project directory
-    ```
-    cd Tradeway_Api
-    ```
-- Install project requirements
-    ```
-    cd requirements
-    pip install -r base.txt
-    ```
-- Run project
-    ```
-    python manage.py runserver
-    ```
-Swagger documentation is available at http://localhost:8000
+TradeWay is an e-commerce backend project focused on providing API functionality for an online shopping application. It was developed collaboratively as part of an academic team project, with an emphasis on backend development, API documentation, and structured software development practices.
+
+## My Role and Contributions
+
+**Role:** Back-End Developer  
+**Project Duration:** January 2025 – May 2025
+
+My contributions included:
+
+- Developing backend functionality using Django.
+- Working on REST API development for the e-commerce application.
+- Creating and maintaining API documentation using Swagger.
+- Collaborating with other team members during development.
+- Participating in the team's Agile development workflow.
+
+## Technologies Used
+
+- Python
+- Django
+- REST API
+- Swagger / OpenAPI
+- Agile Development
 
 ## Project Structure
-This project uses Django REST Framework to build RESTful APIs. All API-related code should follow the conventions outlined below.
 
-## Coding Standards
-- **Python Style**: Follow PEP 8 guidelines unless explicitly overridden by this style guide.
-- **Autopep8**: Utilize autopep8 to format code before making a PR
-  - bash:
-    ```
-    autopep8 --in-place --aggressive --aggressive --recursive <directory>
-    ```
+The repository contains the backend application source code, project configuration, and supporting files required for development.
 
-## Views
-- **Class-Based Views Only**: All views must be implemented using Class-Based Views (CBVs). Function-Based Views (FBVs) are not permitted.
-- **ViewSets for Related Operations**: Use ViewSets when implementing related views for the same resource (list, retrieve, update, etc.). This reduces code duplication and provides a more consistent API interface.
-  - Example:
-    ```python
-    # Preferred for related CRUD operations
-    from rest_framework import viewsets
-    
-    class UserViewSet(viewsets.ModelViewSet):
-        queryset = User.objects.all()
-        serializer_class = UserSerializer
-        
-        def get_serializer_class(self):
-            if self.action == 'list':
-                return UserListSerializer
-            return UserDetailSerializer
-    ```
-- **Generic Views Preference**: For standalone endpoints, utilize DRF's Generic Views. Minimize the use of `APIView` unless absolutely necessary for complex custom logic.
-  - Example:
-    ```python
-    # Preferred for standalone endpoints
-    from rest_framework import generics
-    
-    class UserListView(generics.ListAPIView):
-        queryset = User.objects.all()
-        serializer_class = UserSerializer
-        
-    # Use only when necessary
-    from rest_framework.views import APIView
-    
-    class CustomView(APIView):
-        ...
-    ```
+## Getting Started
 
-## Documentation
-- **Swagger Documentation**: All endpoints must be documented using Swagger (via drf-yasg or similar). Ensure every endpoint includes:
-  - Summary
-  - Description
-  - Possible response codes
-  - Request/response examples
-  - Example
-    ```python
-    class OrderDetail(generics.RetrieveUpdateDestroyAPIView):
-      """
-      Retrieve, update or delete an order.
-      
-      GET: Returns the details of a specific order
-      PUT: Updates the order details
-      DELETE: Removes the order
-      """
-      queryset = Order.objects.all()
-      serializer_class = OrderSerializer
-    ```
+### 1. Clone the repository
 
-## Branching Strategy
-- Feature Branches: All new features must be developed in a new branch with the naming convention feature/<feature-name> (e.g., feature/add-user-authentication).
-- No Direct Pushes to Main: Direct pushes to the main branch are prohibited. All changes must go through a Pull Request (PR).
+```bash
+git clone https://github.com/ADEBOTE-DANIEL/TRADEWAY-API.git
+cd TRADEWAY-API
+```
 
-## Pull Requests
-- Each feature must be submitted through a pull request
-- PRs must be reviewed and approved by team leaders before merging
-- PRs that do not follow the style guide will be rejected
-- Provide a clear description of the changes in your PR
+### 2. Create and activate a virtual environment
 
-## Non-Compliance
-- PRs that do not follow these guidelines will not be merged.
-- Team leaders are responsible for enforcing these standards during code reviews.
+```bash
+python -m venv venv
+```
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+If a `requirements.txt` file is included:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure the application
+
+Set up the required environment variables and database configuration according to the project's settings.
+
+### 5. Run database migrations
+
+```bash
+python manage.py migrate
+```
+
+### 6. Start the development server
+
+```bash
+python manage.py runserver
+```
+
+## Project Context
+
+TradeWay was developed as a collaborative academic project, providing practical experience in backend engineering, API development, documentation, and team-based software development.
+
+## Author
+
+**Daniel Adebote**
+
+- GitHub: [ADEBOTE-DANIEL](https://github.com/ADEBOTE-DANIEL)
+- LinkedIn: [Daniel Adebote](https://www.linkedin.com/in/daniel-adebote-4683093b2)
+- Portfolio: [danieladebote-portfolio.onrender.com](https://danieladebote-portfolio.onrender.com)
